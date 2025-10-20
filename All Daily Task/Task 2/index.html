@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Student Registration Form</title>
+  <!-- <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet"> -->
+  <style>
+    :root{
+      --bg:#dbeaf3;
+      --card:#f8f6f6;
+      --accent:#ff8a00;
+      --muted:#6b6f76;
+      --input-border:#d6dfe6;
+      --shadow: 0 14px 30px rgba(8,18,30,0.15);
+      --radius:14px;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#c6dff0 0%, #e7f2f8 100%);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:40px 20px;
+      color:#0f1720;
+    }
+
+    /* outer container to mimic the image */
+    .wrap{
+      width:100%;
+      max-width:1120px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,248,248,0.98));
+      border-radius:22px;
+      box-shadow: var(--shadow);
+      padding:28px;
+      position:relative;
+      border:1px solid rgba(0,0,0,0.03);
+    }
+
+    header.title{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:16px;
+    }
+    header.title h1{
+      margin:0;
+      font-size:20px;
+      color: #ff7a00;
+      font-weight:700;
+      letter-spacing:0.2px;
+    }
+    header.title p{
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    form{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:20px 28px;
+      align-items:start;
+    }
+
+    /* left & right column card look */
+    .col{
+      background: transparent;
+    }
+
+    /* input styles */
+    label{
+      display:block;
+      font-size:13px;
+      margin-bottom:6px;
+      color:#333;
+      font-weight:600;
+    }
+    .small-label{
+      font-weight:400;
+      color:var(--muted);
+      font-size:13px;
+      margin-bottom:4px;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select,
+    textarea{
+      width:100%;
+      padding:10px 12px;
+      border-radius:8px;
+      border:1px solid var(--input-border);
+      background:#fff;
+      font-size:14px;
+      color:#111;
+      outline:none;
+      transition:box-shadow .12s, border-color .12s;
+    }
+    textarea{min-height:120px;resize:vertical}
+    input:focus, select:focus, textarea:focus{
+      box-shadow:0 3px 12px rgba(0,0,0,0.06);
+      border-color:#cfe7ff;
+    }
+
+    /* inline smaller controls row */
+    .row { display:flex; gap:10px; align-items:center; }
+    .row .small{ font-size:13px; color:var(--muted); }
+
+    .radio-group { display:flex; gap:12px; align-items:center; margin-top:6px; }
+    .radio-group label{ font-weight:400; color:#333; }
+
+    .file-input{
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .file-input input[type="file"]{
+      border:0;
+      padding:6px 0;
+      font-size:13px;
+    }
+
+    .note{ font-size:13px; color:var(--muted); margin-top:6px; }
+
+    /* submit */
+    .actions{
+      grid-column: 1 / -1;
+      display:flex;
+      justify-content:flex-end;
+      gap:12px;
+      margin-top:10px;
+    }
+    button{
+      background: #fff;
+      color:#222;
+      border:1px solid #ccc;
+      padding:8px 14px;
+      border-radius:8px;
+      font-weight:700;
+      cursor:pointer;
+    }
+    button.primary{
+      background: linear-gradient(90deg,var(--accent), #ffb36b);
+      color:#fff;
+      border:0;
+    }
+
+    /* mobile */
+    @media (max-width:880px){
+      form{grid-template-columns:1fr}
+      .actions{justify-content:center;}
+    }
+
+    /* small helpers */
+    .muted{ color:var(--muted); font-size:13px; }
+    .caption{ font-size:12px; color:var(--muted); margin-top:6px; }
+    .required{ color:#d22; margin-left:4px; font-weight:700; }
+  </style>
+</head>
+<body>
+  <div class="wrap" role="main" aria-labelledby="formTitle">
+    <header class="title">
+      <div>
+        <h1 id="formTitle">Student Registration Form</h1>
+        <p class="muted">Please enter relevant information</p>
+      </div>
+      <div class="muted">Mandatory fields are marked with <span class="required">*</span></div>
+    </header>
+
+    <form id="regForm" novalidate>
+      <!-- LEFT COLUMN -->
+      <div class="col" aria-label="left column">
+        <label for="district">District <span class="required">*</span></label>
+        <select id="district" name="district" required>
+          <option value="">-- Select One --</option>
+          <option>Dhaka</option>
+          <option>Rangpur</option>
+          <option>Chattogram</option>
+          <option>Khulna</option>
+        </select>
+
+        <label for="course" style="margin-top:12px">Course <span class="required">*</span></label>
+        <select id="course" name="course" required>
+          <option value="">-- Select One --</option>
+          <option>Web Development</option>
+          <option>Graphic Design</option>
+          <option>Data Science</option>
+        </select>
+
+        <label for="studentName" style="margin-top:12px">Student Name <span class="required">*</span></label>
+        <input id="studentName" name="studentName" type="text" placeholder="Your full name" required />
+
+        <label for="fatherName" style="margin-top:12px">Father Name <span class="required">*</span></label>
+        <input id="fatherName" name="fatherName" type="text" placeholder="Father's name" required />
+
+        <label for="motherName" style="margin-top:12px">Mother Name <span class="required">*</span></label>
+        <input id="motherName" name="motherName" type="text" placeholder="Mother's name" required />
+
+        <label style="margin-top:12px">Date of Birth <span class="required">*</span></label>
+        <div class="row" style="margin-bottom:10px;">
+          <select id="day" name="day" required>
+            <option value="">Day</option>
+            <!-- days -->
+            <script>/* days inserted by JS below for neatness */</script>
+          </select>
+          <select id="month" name="month" required>
+            <option value="">Month</option>
+            <option>Jan</option><option>Feb</option><option>Mar</option><option>Apr</option>
+            <option>May</option><option>Jun</option><option>Jul</option><option>Aug</option>
+            <option>Sep</option><option>Oct</option><option>Nov</option><option>Dec</option>
+          </select>
+          <select id="year" name="year" required>
+            <option value="">Year</option>
+          </select>
+        </div>
+
+        <div style="margin-top:6px">
+          <div class="small-label">Gender</div>
+          <div class="radio-group" role="radiogroup" aria-label="Gender">
+            <label><input type="radio" name="gender" value="male" required> Male</label>
+            <label><input type="radio" name="gender" value="female"> Female</label>
+            <label><input type="radio" name="gender" value="other"> Other</label>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="small-label">Physically Handicapped?</div>
+          <div class="radio-group" role="radiogroup" aria-label="Physically Handicapped">
+            <label><input type="radio" name="ph" value="yes" required> Yes</label>
+            <label><input type="radio" name="ph" value="no"> No</label>
+          </div>
+        </div>
+
+        <label for="email" style="margin-top:12px">Email <span class="required">*</span></label>
+        <input id="email" name="email" type="email" placeholder="example@mail.com" required />
+
+        <label for="phone" style="margin-top:12px">Phone (Must be 11 digits) <span class="required">*</span></label>
+        <input id="phone" name="phone" type="tel" placeholder="01xxxxxxxxx" pattern="01[0-9]{9}" required />
+
+      </div>
+
+      <!-- RIGHT COLUMN -->
+      <div class="col" aria-label="right column">
+        <label for="idType">Identification Type <span class="required">*</span></label>
+        <select id="idType" name="idType" required>
+          <option value="">Select One</option>
+          <option>NID</option><option>Birth Certificate</option><option>Passport</option>
+        </select>
+
+        <label for="idNo" style="margin-top:12px">Identification No. <span class="required">*</span></label>
+        <input id="idNo" name="idNo" type="text" placeholder="1980XXXXXXXXXXXXXX" required />
+
+        <label for="homeDistrict" style="margin-top:12px">Home District <span class="required">*</span></label>
+        <select id="homeDistrict" name="homeDistrict" required>
+          <option value="">Select One</option>
+          <option>Dhaka</option><option>Rangpur</option><option>Comilla</option>
+        </select>
+
+        <label for="upazila" style="margin-top:12px">Upazila <span class="required">*</span></label>
+        <select id="upazila" name="upazila" required>
+          <option value="">Select One</option>
+        </select>
+
+        <label for="address" style="margin-top:12px">Village/House No./Road No./Other Alternative <span class="required">*</span></label>
+        <input id="address" name="address" type="text" placeholder="House/road/village" required />
+
+        <label for="postOffice" style="margin-top:12px">Post Office <span class="required">*</span></label>
+        <input id="postOffice" name="postOffice" type="text" placeholder="Post Office" required />
+
+        <label for="edu" style="margin-top:12px">Educational Qualification (Higher Level) <span class="required">*</span></label>
+        <select id="edu" name="edu" required>
+          <option value="">-- Select One --</option>
+          <option>HSC</option><option>Diploma</option><option>Graduate</option>
+        </select>
+
+        <div style="margin-top:12px">
+          <div class="small-label">Have any computer? <span class="required">*</span></div>
+          <div class="radio-group" role="radiogroup" aria-label="Have computer">
+            <label><input type="radio" name="computer" value="yes" required> Yes</label>
+            <label><input type="radio" name="computer" value="no"> No</label>
+          </div>
+        </div>
+
+        <label style="margin-top:12px">Photograph <span class="required">*</span></label>
+        <div class="file-input">
+          <input id="photo" name="photo" type="file" accept="image/jpeg,image/png" required />
+          <div class="caption">(.jpg, .png — max 2 MB)</div>
+        </div>
+
+        <label style="margin-top:12px">Signature <span class="required">*</span></label>
+        <div class="file-input">
+          <input id="sign" name="sign" type="file" accept="image/jpeg,image/png" required />
+          <div class="caption">(.jpg, .png — max 2 MB)</div>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="reset">Reset</button>
+        <button class="primary" type="submit">Submit Data</button>
+      </div>
+    </form>
+
+    <p class="note" style="margin-top:14px;">
+      <strong>Note:</strong> This is a demo registration form. The submit action is handled on the client side and does not send data to a server.
+    </p>
+  </div>
+
+  
+</body>
+</html>
+
+</body>
+</html>

@@ -1,0 +1,75 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f0f2f5;
+  text-align: center;
+  padding: 60px;
+}
+
+h2 {
+  margin-bottom: 40px;
+  color: #333;
+}
+
+.menu-container {
+  display: flex;
+  justify-content:center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+/* Common menu styles */
+.menu {
+  text-decoration: none;
+  padding: 15px 35px;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+/* 1️⃣ Transition + Background Color */
+.menu1 {
+  background: #007bff;
+  color: white;
+}
+.menu1:hover {
+  background: #0056b3;
+  letter-spacing: 2px;
+}
+
+/* 2️⃣ Transform + Box Shadow */
+.menu2 {
+  background: #28a745;
+  color: white;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+}
+.menu2:hover {
+  transform: scale(1.1) rotate(-3deg);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.3);
+}
+
+/* 3️⃣ Box Shadow + Border Effect */
+.menu3 {
+  background: white;
+  color: #ff5722;
+  border: 2px solid #ff5722;
+}
+.menu3:hover {
+  background: #ff5722;
+  color: white;
+  box-shadow: 0 4px 12px rgba(255, 87, 34, 0.5);
+}
+
+/* 4️⃣ Clip Path Creative Shape */
+.menu4 {
+  background: #6f42c1;
+  color: white;
+  clip-path: polygon(10% 0, 90% 0, 100% 100%, 0 100%);
+}
+.menu4:hover {
+  background: #4b1fa8;
+  clip-path: polygon(0 0, 100% 0, 90% 100%, 10% 100%);
+  transform: translateY(-5px);
+}
+
+
